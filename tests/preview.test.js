@@ -34,7 +34,7 @@ const assert = require('node:assert/strict'),
       'style.css',
       'licenses.html',
       'LICENSE',
-      'third_party/sources/7z-wasm-1.2.0.tar.gz',
+      'third_party/7z-wasm-1.2.0-emcc.patch',
     ]) {
       const r = await fetch(url + name);
       assert.equal(r.status, 200, name);

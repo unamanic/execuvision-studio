@@ -1,10 +1,15 @@
 {
-  "package": "7z-wasm",
-  "version": "1.2.0",
-  "url": "https://registry.npmjs.org/7z-wasm/-/7z-wasm-1.2.0.tgz",
-  "source": "https://github.com/use-strict/7z-wasm",
+  "package": "7-Zip (local Emscripten build)",
+  "version": "26.06",
+  "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz",
+  "source": "https://github.com/ip7z/7zip/tree/26.06",
+  "source_sha256": "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4",
+  "emscripten": "4.0.10",
+  "emsdk_commit": "62a853cd3b3134398ce85cde8bb5cbb2ef0194cb",
+  "wrapper_patch_origin": "https://github.com/use-strict/7z-wasm/tree/v1.2.0",
+  "maximum_wasm_memory_bytes": 268435456,
   "sha256": {
-    "7zz.umd.js": "163ddd968550dccf3da53afd0384f03868b33e5cb146a76080e6368721a75d08",
-    "7zz.wasm": "e16c6997e2eaa89575c0dd1f305074be629c3f4d87246244d37fd19debc8a285"
+    "7zz.umd.js": "be095bd5ef77f4116d20c48b61aa66324a28a9c46557dcd0cf199306ae927ea0",
+    "7zz.wasm": "9bcdf9a055b9c21b997bc3b91fc9f4bbb7c19ece2a2c3e358bc42698b673233e"
   }
 }

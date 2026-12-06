@@ -8,7 +8,7 @@ Pieter van Mill's [vcn-execuvision-slide-format-converter](https://github.com/pc
 
 ## Offline 7z decoder
 
-The browser worker embeds unmodified `7zz.umd.js` and `7zz.wasm` from **7z-wasm 1.2.0**, based on **7-Zip 24.09**. Copyright Igor Pavlov and wrapper author Alexandru Ciuca. The original files and provenance hashes are in `vendor/7z/`.
+The browser worker embeds a local **7-Zip 26.06** build made with **Emscripten 4.0.10** and an adapted 7z-wasm compatibility patch. This is a modified build. Copyright Igor Pavlov and wrapper author Alexandru Ciuca. The generated files and provenance hashes are in `vendor/7z/`.
 
 License notices distributed with the site:
 
@@ -16,4 +16,4 @@ License notices distributed with the site:
 - [LGPL 2.1](public/LGPL-2.1.txt)
 - [unRAR restriction](public/unRarLicense.txt)
 
-Corresponding wrapper and 7-Zip source archives are included in `public/third_party/sources/`. See the [source and replacement guide](public/third_party/README.md). `npm run build` regenerates the worker from the replaceable vendor files; no signing key, hosted service, or remote download is needed.
+The current 7-Zip source archive and both original/adapted compatibility patches are included in `public/third_party/`. See the [source and replacement guide](public/third_party/README.md). `npm run build` regenerates the worker from the replaceable vendor files; no signing key, hosted service, or remote download is needed.

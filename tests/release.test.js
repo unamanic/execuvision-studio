@@ -11,6 +11,13 @@ function walk(dir) {
     .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 }
 const files = walk(site);
+// The app's local-only boundary must survive the deployed/offline build.
+const appHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+assert.match(appHTML, /http-equiv="Content-Security-Policy"/);
+assert.ok(appHTML.includes("connect-src 'none'"));
+assert.ok(appHTML.includes("object-src 'none'"));
+assert.ok(appHTML.includes("base-uri 'none'"));
+assert.ok(!appHTML.includes("'unsafe-eval'"));
 assert.ok(fs.existsSync(path.join(site, '.nojekyll')));
 for (const file of files) {
   const name = path.relative(site, file);
@@ -43,8 +50,8 @@ for (const file of [
   'LICENSE',
   'LGPL-2.1.txt',
   'pcmill-MIT.txt',
-  'third_party/sources/7z-wasm-1.2.0.tar.gz',
-  'third_party/sources/7zip-24.09.tar.xz',
+  'third_party/7z-wasm-1.2.0-emcc.patch',
+  'third_party/sources/7zip-26.06.tar.xz',
 ])
   assert.ok(fs.statSync(path.join(site, file)).size > 0, file);
 const provenance = JSON.parse(fs.readFileSync(path.join(root, 'vendor/7z/PROVENANCE.json')));

@@ -19,7 +19,7 @@ Edit `src/`, then run `npm run build`. The complete standalone application is ge
 | [`src/workers/`](../src/workers/) | Readable 7z extraction adapter and worker message handler. |
 | [`src/guide/`](../src/guide/) and [`src/licenses.html`](../src/licenses.html) | Illustrated user guide and license page. |
 | [`public/`](../public/) | Files copied unchanged: guide screenshots, notices, reconstruction notes, and corresponding third-party source archives. |
-| [`vendor/7z/`](../vendor/7z/) | Unmodified upstream JavaScript/WASM decoder and provenance hashes. |
+| [`vendor/7z/`](../vendor/7z/) | Locally rebuilt 7-Zip JavaScript/WASM decoder and provenance hashes. |
 | [`tools/`](../tools/) and [`tests/`](../tests/) | Build, preview, release packaging, and validation. |
 
 The app uses classic browser scripts with explicit globals, loaded in dependency order by `index.html`. Core modules also expose CommonJS exports for Node tests. There is no framework, transpiler, or runtime package installation. `app.js` coordinates UI state; reusable drawing and serialization behavior belongs in `core.js`.
@@ -48,7 +48,7 @@ You can also open `dist/index.html` directly after building. Opening `src/index.
 1. Removes the previous `dist/` so obsolete assets cannot survive a rebuild.
 2. Copies `public/` and the browser-facing files in `src/` into `dist/`, preserving their relative paths.
 3. Copies the root MIT `LICENSE` into the distribution.
-4. Assembles the 7z worker from the original vendor JavaScript/WASM plus the readable files in `src/workers/`. The WASM is embedded in the generated `dist/sevenzip-assets.js` so the decoder works offline and from a local HTML file.
+4. Assembles the 7z worker from the pinned vendor JavaScript/WASM plus the readable files in `src/workers/`. The WASM is embedded in the generated `dist/sevenzip-assets.js` so the decoder works offline and from a local HTML file.
 5. Adds `.nojekyll` for static hosting.
 
 The build never modifies `src/`, `public/`, or `vendor/`. Worker inputs are assembled, not copied as separate public scripts. The source and generated output are separate: Git tracks `src/`, `public/`, and vendor inputs; `dist/` and `release/` are ignored. GitHub Pages uploads `dist/` directly, with no intermediate `site/` directory.
@@ -64,7 +64,7 @@ npm run format:check
 npm test
 ```
 
-Formatting covers first-party JavaScript, HTML, CSS, tests, build tools, and workflow configuration. It excludes original vendor bytes, public source archives, screenshots, and generated output. The formatting check also runs in GitHub Actions. HTML uses CSS-aware whitespace formatting, preserving inline text boundaries. `.editorconfig` supplies matching indentation and line endings for editors.
+Formatting covers first-party JavaScript, HTML, CSS, tests, build tools, and workflow configuration. It excludes generated vendor bytes, public source archives, screenshots, and generated output. The formatting check also runs in GitHub Actions. HTML uses CSS-aware whitespace formatting, preserving inline text boundaries. `.editorconfig` supplies matching indentation and line endings for editors.
 
 Keep one variable declaration per statement in application code and use braces for conditionals and loops, including single-line bodies. Separate functions with blank lines. Prefer comments that explain units, ownership, ordering, or an algorithm's constraints over comments that repeat the next statement. `core.js` defines the shared raster, region, palette, motion, and slide data shapes in JSDoc. Public operations document mutation and copy behavior where it matters.
 

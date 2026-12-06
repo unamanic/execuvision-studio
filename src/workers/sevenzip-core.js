@@ -33,7 +33,7 @@ async function extractSevenZip(bytes, factory, wasmBinary) {
       throw Error('7z: damaged, encrypted or unsupported archive.');
     }
   };
-  if (run(['l', '-slt', '-ba', '-bsp0', '-pNO_PASSWORD_SUPPORTED', '/input.7z']) !== 0) {
+  if (run(['l', '-t7z', '-slt', '-ba', '-bsp0', '-pNO_PASSWORD_SUPPORTED', '/input.7z']) !== 0) {
     throw Error('7z: damaged, encrypted or unsupported archive.');
   }
   const listing = lines.join('\n');
@@ -67,6 +67,7 @@ async function extractSevenZip(bytes, factory, wasmBinary) {
       name.length > 4096 ||
       /[\x00-\x1f\x7f\\:]/.test(name) ||
       name.startsWith('/') ||
+      name.startsWith('@') ||
       name.split('/').some((s) => s === '.' || s === '..') ||
       names.has(name)
     ) {
@@ -121,12 +122,14 @@ async function extractSevenZip(bytes, factory, wasmBinary) {
   if (
     run([
       'x',
+      '-t7z',
       '/input.7z',
       '-o/output',
       '-y',
       '-spd',
       '-mmt=1',
       '-pNO_PASSWORD_SUPPORTED',
+      '--',
       ...selected.map((e) => e.name),
     ]) !== 0
   ) {

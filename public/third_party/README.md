@@ -1,20 +1,47 @@
 # 7z decoder source and replacement
 
-The unmodified browser decoder is 7z-wasm 1.2.0, based on 7-Zip 24.09. Its original JavaScript and WASM files are in `vendor/7z/` in the source repository, with hashes in `PROVENANCE.json`.
+The browser decoder is a local **7-Zip 26.06** build with **Emscripten 4.0.10**.
+The JavaScript and WASM files are in `vendor/7z/` in the source repository.
+`PROVENANCE.json` records their hashes, the official source hash, toolchain version,
+and the origin of the Emscripten compatibility patch.
 
-Corresponding sources distributed alongside the site:
+Corresponding sources and modifications:
 
-- [7z-wasm v1.2.0](sources/7z-wasm-1.2.0.tar.gz), upstream commit `10ae71a413a5589a48d11a75ed61f83d90d256db`, from https://github.com/use-strict/7z-wasm/tree/v1.2.0
-- [7-Zip 24.09](sources/7zip-24.09.tar.xz), from https://github.com/ip7z/7zip/releases/tag/24.09
+- [7-Zip 26.06](sources/7zip-26.06.tar.xz), from
+  https://github.com/ip7z/7zip/releases/tag/26.06
+- [Emscripten compatibility patch](7zip-26.06-emscripten.patch), adapted for 26.06
+  from the [original 7z-wasm v1.2.0 compatibility patch](7z-wasm-1.2.0-emcc.patch), upstream commit
+  `10ae71a413a5589a48d11a75ed61f83d90d256db`:
+  https://github.com/use-strict/7z-wasm/tree/v1.2.0
 
-Extract the wrapper source and follow its README and `build` script. It contains the Emscripten patch, Dockerfile, environment files, and compilation commands. The Dockerfile's old 7-zip.org source URL was unavailable during preparation; use the supplied 7-Zip archive, extracted into `/7z-src`, or the official release. The original Dockerfile records the upstream toolchain setup.
+The original compatibility patch is retained for provenance. Obsolete 24.09
+binaries and the old wrapper source bundle are not included in this distribution.
 
-To replace the decoder in Studio:
+## Rebuild from the repository
 
-1. Build the original or modified wrapper/WASM using the corresponding sources.
-2. Replace `vendor/7z/7zz.umd.js` and `vendor/7z/7zz.wasm` in the source checkout.
-3. Update the provenance hashes and attribution to describe your replacement.
-4. Run `npm run build`. `tools/build-sevenzip.mjs` embeds the replacement plus `src/workers/sevenzip-core.js` and `src/workers/sevenzip-worker.js` into `dist/sevenzip-assets.js`; the complete generated site is written to `dist/`.
-5. Run `npm test` and distribute the corresponding source and notices for your version.
+Install the official Emscripten SDK tag `4.0.10` (commit
+`62a853cd3b3134398ce85cde8bb5cbb2ef0194cb`), install/activate SDK `4.0.10`, then
+source its `emsdk_env.sh`. From this repository root run:
 
-No application signing key or secret is required. The library's license terms apply to modifications and distribution. The running app uses the bundled decoder and does not fetch it from a CDN.
+```sh
+sh tools/rebuild_decoder.sh
+npm test
+```
+
+The script verifies the supplied source archive's SHA-256, applies the included
+patch in a fresh temporary directory, compiles the single-threaded `Alone2` bundle,
+and updates the vendor files and provenance hashes. It does not download anything.
+The build exports only `FS` and `callMain`; NODEFS/WORKERFS are not linked. WASM
+memory can grow to at most 256 MiB. This bounds the decoder heap, not the complete
+browser process (archive input/output buffers and UI data also use memory).
+
+The adapter permits only 7z decoding (`-t7z`) and extracts into an in-memory
+filesystem in a disposable worker. The application's 64 MiB extraction, entry,
+path, encryption, and 45-second worker limits remain in effect. A high-dictionary
+archive may be rejected by the memory ceiling; extract it with a current desktop
+archiver and import its EV/TOC files instead.
+
+This is a modified build; it is not an unmodified upstream 7z-wasm release.
+Keep these sources, modifications, notices and rebuild instructions with binary
+distributions. The upstream LGPL/unRAR license terms permit replacement under
+their stated conditions; no signing key or secret is needed.

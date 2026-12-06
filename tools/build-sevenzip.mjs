@@ -14,7 +14,7 @@ export async function buildSevenZip(output) {
   ].join('\n');
   await writeFile(
     resolve(output, 'sevenzip-assets.js'),
-    '/* Generated offline 7z-wasm 1.2.0 assets; see 7z-License.txt and third_party/README.md. */\n' +
+    '/* Generated offline 7-Zip 26.06 assets; see 7z-License.txt and third_party/README.md. */\n' +
       `const EVSevenZipWorker=${JSON.stringify(worker)};\n`,
   );
 }
